@@ -59,3 +59,60 @@ Winning digits: 7 4 9 1 3
 Player digits:  4 2 9 7 3
 Matching digits: 2
 
+# 2 Test
+Required test cases
+Test / data	Expected result
+Fixed winning [7,4,9,1,3]; player [4,2,9,7,3]	2 matches.
+Same fixed winning array; player [7,4,9,1,3]	5 matches.
+Same fixed winning array; player [0,0,0,0,0]	0 matches.
+Fixed winning [1,1,2,2,3]; player [1,2,2,3,3]	3 matches; repeated digits are compared by position.
+
+Additional fixed-array test	
+Fixed winning [0,2,0,7,3]; player [0,1,2,3,4]	
+Predict 1 matches.
+Result: 1 matches.
+Checking for same position match.
+
+Fixed winning [0,2,0,7,3]; player [9,8,7,6,5]	
+Predict: 0 matches.
+Result: 0 matches.
+Checking for none matches at all.
+
+# 3 Explaining the Code
+
+### 1. How does the random expression keep every digit between 0 and 9?
+The expression rand() % 10 divides a random non-negative integer by 10 and returns only the remainder. 
+Whenever you divide a positive whole number by 10, the remainder can only ever be one of ten digits: 0, 1, 2, 3, 4, 5, 6, 7, 8, or 9.
+
+### 2. Why does a matching digit in another position not count?
+The comparison loop uses a single index variable (i) to compare `inningDigits[i] == player[i]. 
+Because both arrays are checked at the exact same slot during each pass, the program never looks across different positions. 
+If winningDigits[0] does not equal player[0], it moves on to index 1.
+
+### 3. Trace the count through the example arrays.
+Using winningDigits = [7, 4, 9, 1, 3] and player = [4, 2, 9, 7, 3], matches starts at 0:
+* **Index 0:** 7 == 4 is false matches stays 0
+* **Index 1:** 4 == 2 is false matches stays 0
+* **Index 2:** 9 == 9 is true matches becomes 1
+* **Index 3:** 1 == 7 is false matches stays 1
+* **Index 4:** 3 == 3 is true matches becomes 2
+
+At the end of the loop, the final count is 2.
+
+### 4. Why do array loops stop before SIZE, and what did your fixed tests establish?
+Arrays use zero-based indexing, so a 5-element array uses indices 0, 1, 2, 3, and 4. Stopping before SIZE (5) processes all five elements without reading or writing memory at index 5.
+The fixed-array tests proved that the comparison loop counts 0, partial, and all-5 matches.
+It handles repeated digits independently by position without double-counting, and ignores matching numbers that appear in different positions.
+
+# 3 How to Compile and Run
+
+1. Open Command Prompt or PowerShell in the project folder.
+2. Compile the program:
+   powershell
+   g++ -std=c++17 -Wall -Wextra lottery.cpp-o lottery.exe 
+4. Run the executable:
+   powershell
+   .\lottery.exe
+   
+
+
